@@ -1,0 +1,21 @@
+{
+  "brand": "ANTIGRAVITY",
+  "brandSub": "COGNITIVE INTELLIGENCE · 反重力核心",
+  "systemVersion": "SYS 2.1.5",
+  "operator": "SENSEI",
+  "uid": "8842",
+  "level": "α · ROOT",
+  "assets": {
+    "cosmos": "cosmos.png",
+    "sketch": "sketch.png",
+    "wallpaper": "wallpaper.png"
+  },
+  "timingsMs": {
+    "accessReceived": 820,
+    "permissionScan": 2400,
+    "verifyRing": 4100,
+    "welcome": 5900,
+    "handoff": 8400,
+    "completeAfterReveal": 3600
+  }
+}

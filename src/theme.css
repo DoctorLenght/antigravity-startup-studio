@@ -1,0 +1,168 @@
+html.ag-startup-theme,
+html.ag-startup-theme body {
+  background: #080812 !important;
+}
+
+#ag-startup-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #080812;
+}
+
+#ag-startup-background img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* 明确层序：白图线稿在底层 (z=1)，彩图在上层 (z=2)，暗色柔光遮罩在最顶层 (z=3) */
+#ag-startup-background .ag-bg-sketch {
+  z-index: 1;
+  opacity: 0;
+  filter: brightness(0.92);
+  clip-path: circle(0% at 52% 44%);
+}
+
+#ag-startup-background .ag-bg-color {
+  z-index: 2;
+  opacity: 0;
+  clip-path: circle(0% at 52% 44%);
+  filter: saturate(0.96) brightness(0.9);
+  transform-origin: center center;
+}
+
+#ag-startup-background .ag-bg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(90deg, rgba(12, 9, 22, 0.30), rgba(11, 8, 22, 0.38) 42%, rgba(9, 7, 18, 0.38));
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+/* 保持真实工作区 UI 位于背景之上并透出彩图背景 */
+html.ag-startup-theme #root {
+  position: relative;
+  z-index: 1;
+}
+
+html.ag-startup-theme .agy-shell,
+html.ag-startup-theme .agy-inset-shell,
+html.ag-startup-theme .agy-sheet,
+html.ag-startup-theme .ag-startup-clear {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.ag-startup-theme .bg-sidebar {
+  background-color: rgba(22, 15, 34, 0.28) !important;
+}
+
+html.ag-startup-theme .bg-sidebar .bg-sidebar {
+  background-color: transparent !important;
+}
+
+html.ag-startup-theme .surface-composer {
+  background: linear-gradient(135deg, rgba(194, 104, 235, 0.85), rgba(136, 72, 174, 0.70)) !important;
+  border: 1px solid rgba(213, 164, 245, 0.4);
+  box-shadow: 0 5px 28px rgba(17, 5, 26, 0.32);
+}
+
+html.ag-startup-theme .surface-composer-card {
+  background: rgba(28, 17, 42, 0.93) !important;
+}
+
+html.ag-startup-theme [data-testid="input-box-bottom-toolbar"] {
+  background: rgba(155, 78, 188, 0.7) !important;
+  border-radius: 14px 14px 0 0;
+}
+
+html.ag-startup-theme [data-testid="home-greeting"] {
+  text-shadow: 0 2px 14px #08050f, 0 1px 3px #08050f;
+  transform: translateY(38px);
+}
+
+html.ag-startup-theme [data-testid="home-greeting"] > svg {
+  opacity: 0;
+}
+
+html.ag-startup-theme .agy-shell {
+  color: #eee8f5;
+}
+
+html.ag-startup-theme [role="dialog"],
+html.ag-startup-theme [role="menu"],
+html.ag-startup-theme [data-radix-popper-content-wrapper] {
+  --popover: #21172c;
+}
+
+/* 正常播放：先展开白图线稿，再由彩图晕染覆盖并保持柔和呼吸 */
+#ag-startup-background.ag-reveal .ag-bg-sketch {
+  opacity: 0.92;
+  animation: ag-sketch-open 1.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#ag-startup-background.ag-reveal .ag-bg-color {
+  animation: ag-color-open 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+}
+
+#ag-startup-background.ag-reveal .ag-bg-veil {
+  opacity: 1;
+  transition-delay: 1.8s;
+}
+
+#ag-startup-background.ag-complete .ag-bg-sketch {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#ag-startup-background.ag-complete .ag-bg-color,
+#ag-startup-background.ag-immediate .ag-bg-color {
+  opacity: 1;
+  clip-path: none;
+  animation: ag-bg-breathe 9s ease-in-out infinite;
+}
+
+/* 跳过动画：直接展示彩图背景 */
+#ag-startup-background.ag-immediate .ag-bg-sketch {
+  opacity: 0;
+  animation: none;
+}
+
+#ag-startup-background.ag-immediate .ag-bg-veil {
+  opacity: 1;
+  transition: none;
+}
+
+@keyframes ag-sketch-open {
+  from { opacity: 0.2; clip-path: circle(0% at 52% 44%); }
+  20%  { opacity: 0.92; }
+  to   { opacity: 0.92; clip-path: circle(125% at 52% 44%); }
+}
+
+@keyframes ag-color-open {
+  from { opacity: 0; clip-path: circle(0% at 52% 44%); }
+  12%  { opacity: 1; }
+  to   { opacity: 1; clip-path: circle(125% at 52% 44%); }
+}
+
+@keyframes ag-bg-breathe {
+  0%, 100% { transform: scale(1.01); }
+  50%      { transform: scale(1.032) translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ag-startup-background.ag-reveal img,
+  #ag-startup-background.ag-complete img,
+  #ag-startup-background.ag-immediate img {
+    animation: none !important;
+    clip-path: none !important;
+  }
+}

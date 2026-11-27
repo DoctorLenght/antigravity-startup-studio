@@ -1,0 +1,23 @@
+{
+  "name": "antigravity-startup-studio",
+  "version": "1.0.0",
+  "description": "Sci-fi bilingual (ZH/EN) Antigravity boot animation, SVG vector logo, Web Audio SFX, and sketch-to-color workspace background theme pack.",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "preview": "node scripts/preview.cjs",
+    "test": "node --test tests/startup.test.cjs"
+  },
+  "keywords": [
+    "antigravity",
+    "startup-animation",
+    "boot-screen",
+    "electron",
+    "svg-animation",
+    "web-audio"
+  ]
+}
