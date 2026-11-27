@@ -4,10 +4,13 @@
 
 **科幻风中英双语启动动画 · 纯代码 SVG 渐变标志 · Web Audio 合成音效 · 线稿→彩图无缝背景套件**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-6366f1?logo=githubpages&logoColor=white)](https://doctorlenght.github.io/antigravity-startup-studio/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/Dependencies-0-brightgreen.svg)](#核心特性)
 [![Tests](https://img.shields.io/badge/Tests-node%3Atest%20passing-success.svg)](#开发与测试)
+
+**[🌐 在线预览启动动画效果（GitHub Pages）](https://doctorlenght.github.io/antigravity-startup-studio/)**
 
 </div>
 
